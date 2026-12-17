@@ -6,7 +6,7 @@ Confirmed money laundering labels are often scarce in practice. Financial instit
 
 This project explores whether unsupervised machine learning can help prioritise transactions for anti-money laundering (AML) review. I compare a K-means baseline with Isolation Forest to see how well their anomaly scores surface labelled laundering transactions.
 
-Both models are fitted without laundering labels. I use validation labels to select model settings and alert thresholds, then use test labels to measure performance on a later period. The train, validation, and test sets are split chronologically.
+Both models are fitted without laundering labels. For K-means, I select the number of clusters using silhouette scores on the training set, then use validation F1 to choose the alert threshold. For Isolation Forest, I use validation F1 to select both the model configuration and its alert threshold. I then apply each model’s selected threshold to the chronological test set and use the test labels to measure performance.
 
 ## Dataset
 
