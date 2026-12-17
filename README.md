@@ -20,6 +20,25 @@ I use the [LI-Small subset of IBM’s Synthetic Anti-Money Laundering Transactio
 - **K-means Model (Baseline).ipynb** — Builds and evaluates a K-means baseline for transaction anomaly detection.
 - **Isolation Forest.ipynb** — Compares six Isolation Forest configurations and evaluates the selected model on the test set.
 
+## How to run
+
+1. Install the Python dependencies.
+
+   ```bash
+   pip install jupyter pandas numpy matplotlib seaborn scikit-learn yfinance
+2. Download LI-Small_Trans.csv from the dataset link above and place it in the same directory as the notebooks.
+3. Start Jupyter from that directory and run the notebooks in the following order. Each of the first three notebooks writes the CSV files needed by the next stage.
+   
+| Order | Notebook | Output |
+| ---: | --- | --- |
+| 1 | `Data Cleaning, Enrichment and Exploration.ipynb` | `data_cleaned.csv` |
+| 2 | `Feature Engineering.ipynb` | `data_for_processing.csv` |
+| 3 | `Data Preprocessing.ipynb` | `train.csv`, `validation.csv`, `test.csv` |
+| 4 | `K-means Model (Baseline).ipynb` | Test metrics and plots |
+| 5 | `Isolation Forest.ipynb` | Test metrics and plots |
+
+The first notebook requires internet access to retrieve historical exchange rates from Yahoo Finance. Both modelling notebooks use the same processed datasets and can be run independently after preprocessing
+
 ## Model performance
 
 F1 is the primary metric because it summarises precision and recall for the rare laundering class.
